@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shivaraj Halli | Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #f7f3e9;
+      --card: #fffdf7;
+      --text: #203b2b;
+      --muted: #657568;
+      --green: #315b3d;
+      --line: #dce5d2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 16px;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    button {
+      padding: 11px 20px;
+      border: 1px solid var(--green);
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button:hover { background: #244a30; }
+
+    .home {
+      min-height: calc(100vh - 48px);
+      display: grid;
+      place-items: center;
+    }
+
+    .card, .resume {
+      width: min(100%, 850px);
+      margin: 0 auto;
+      padding: clamp(24px, 6vw, 56px);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 18px 50px rgb(52 83 54 / 10%);
+    }
+
+    .card { text-align: center; }
+
+    .profile-photo {
+      display: block;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 20px;
+      object-fit: cover;
+      object-position: center 25%;
+      border-radius: 50%;
+      border: 5px solid #e5eddd;
+      box-shadow: 0 10px 28px rgb(52 83 54 / 18%);
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      line-height: 1.2;
+    }
+
+    .subtitle { color: var(--muted); }
+
+    .resume-nav {
+      width: min(100%, 850px);
+      margin: 0 auto 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .resume h2 {
+      margin: 20px 0 8px;
+      padding-bottom: 5px;
+      color: var(--green);
+      border-bottom: 1px solid var(--line);
+      font-family: Georgia, serif;
+    }
+
+    .resume p, .resume ul { margin: 7px 0; }
+    .resume ul { padding-left: 22px; }
+    [hidden] { display: none !important; }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 16mm;
+      }
+
+      body {
+        padding: 0;
+        background: white;
+        color: #171717;
+        font-size: 10.5pt;
+      }
+
+      #home, .resume-nav { display: none !important; }
+
+      .resume {
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .print-page {
+        height: 265mm;
+        overflow: hidden;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .print-page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      .resume h1 { font-size: 24pt; }
+      .resume h2 { break-after: avoid; }
+
+      .resume section, .resume p, .resume li {
+        break-inside: avoid;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <section class="home" id="home">
+      <div class="card">
+        <img
+          class="profile-photo"
+          src="my_photo.jpeg"
+          alt="Portrait of Shivaraj Halli"
+        >
+
+        <h1>Shivaraj Halli</h1>
+        <p class="subtitle">Computer Science and Engineering Student</p>
+       
+
+        <button type="button" id="view-resume">View Resume</button>
+      </div>
+    </section>
+
+    <section id="resume-page" hidden>
+      <nav class="resume-nav" aria-label="Resume actions">
+        <button type="button" id="back-home">← Home</button>
+        <button type="button" id="download-resume">Download Resume PDF</button>
+      </nav>
+
+      <article class="resume">
+        <div class="print-page">
+          <header>
+            <h1>Shivaraj Halli</h1>
+            <p>
+              Computer Science and Engineering Student<br>
+              Belagavi, Karnataka<br>
+              Phone: 9663829793 · Email:hallishivraj32@gmail.com
+            </p>
+          </header>
+
+          <section>
+            <h2>About Me</h2>
+            <p>
+              I am a third-year Computer Science and Engineering student who
+              enjoys learning how technology can solve everyday problems. I
+              have basic knowledge of Python, Java and web development, and I
+              am improving my skills through coursework and hands-on projects.
+            </p>
+          </section>
+
+          <section>
+            <h2>Education</h2>
+            <ul>
+              <li>
+                <strong>B.E. in Computer Science and Engineering</strong>,
+                3rd year<br>
+                Maratha Mandal Engineering College, Belagavi, Karnataka
+              </li>
+              <li>
+                <strong>12th Standard (PUC)</strong> — 89%<br>
+                Morarji Desai Residential School, Tikota
+              </li>
+              <li>
+                <strong>10th Standard (SSLC)</strong> — 92%<br>
+                Morarji Desai Residential School, Tikota
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Technical Skills</h2>
+            <ul>
+              <li><strong>Programming:</strong> Python, Java</li>
+              <li><strong>Web Technologies:</strong> HTML, CSS, JavaScript</li>
+              <li><strong>Other:</strong> Basic database concepts</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="print-page">
+          <section>
+            <h2>Academic Projects</h2>
+            <p>
+              <strong>AI-Powered Healthcare Assistant</strong><br>
+              <em>Python, Flask, HTML, CSS, JavaScript, AI integration</em><br>
+              A student project designed to provide healthcare-related
+              assistance through symptom guidance, report understanding and
+              medicine reminders.
+            </p>
+
+            <p>
+              <strong>Emergency Vehicle Traffic Priority System</strong><br>
+              <em>Web technologies, JavaScript</em><br>
+              A smart-city demonstration prototype that gives priority to an
+              approaching emergency vehicle and provides distance-based alerts.
+            </p>
+          </section>
+
+          <section>
+            <h2>Interests</h2>
+            <p>
+              I am interested in web development, software development and
+              applications of artificial intelligence. I enjoy learning new
+              tools, practising programming and working with others to turn
+              ideas into useful projects.
+            </p>
+          </section>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const home = document.getElementById("home");
+    const resumePage = document.getElementById("resume-page");
+
+    document.getElementById("view-resume").addEventListener("click", () => {
+      home.hidden = true;
+      resumePage.hidden = false;
+      window.scrollTo(0, 0);
+    });
+
+    document.getElementById("back-home").addEventListener("click", () => {
+      resumePage.hidden = true;
+      home.hidden = false;
+      window.scrollTo(0, 0);
+    });
+
+    document
+      .getElementById("download-resume")
+      .addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>
